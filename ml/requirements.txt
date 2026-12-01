@@ -1,0 +1,7 @@
+mediapipe==1.2.3
+torch
+numpy
+scipy
+pandas
+opencv-python-headless
+gdown
