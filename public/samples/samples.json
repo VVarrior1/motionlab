@@ -1,0 +1,48 @@
+[
+  {
+    "id": "golf-face-on",
+    "file": "golf-face-on.mp4",
+    "poster": "golf-face-on.jpg",
+    "program": "swing",
+    "view": "face-on",
+    "fps": 29.97,
+    "durationS": 7.91,
+    "slowMotion": true,
+    "credit": "TheHolstenthor, CC BY (YouTube PkR6NcOkkPs)"
+  },
+  {
+    "id": "golf-down-the-line",
+    "file": "golf-down-the-line.mp4",
+    "poster": "golf-down-the-line.jpg",
+    "program": "swing",
+    "view": "down-the-line",
+    "fps": 29.97,
+    "durationS": 7.14,
+    "slowMotion": true,
+    "credit": "TheHolstenthor, CC BY (YouTube ab2Hi-o-S0A)"
+  },
+  {
+    "id": "squat",
+    "file": "squat.mp4",
+    "poster": "squat.jpg",
+    "program": "range",
+    "view": "side-on",
+    "movement": "squat",
+    "fps": 30,
+    "durationS": 16.6,
+    "slowMotion": false,
+    "credit": "Peak Performance Tech, CC BY (YouTube R06hJpILkzA)"
+  },
+  {
+    "id": "arm-raise",
+    "file": "arm-raise.mp4",
+    "poster": "arm-raise.jpg",
+    "program": "range",
+    "view": "front",
+    "movement": "shoulder-abduction",
+    "fps": 29.97,
+    "durationS": 19.72,
+    "slowMotion": false,
+    "credit": "MyMichigan Health, CC BY (YouTube l7uzrHEP5VI)"
+  }
+]

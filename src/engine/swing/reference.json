@@ -1,0 +1,202 @@
+{
+  "source": "GolfDB (McNally et al., CVPRW 2019): MediaPipe Pose on the 160x160 clips, measured at the hand-labelled event frames. Tempo from real-time clips only.",
+  "generated": "2026-12-01",
+  "metrics": {
+    "backswing_time": {
+      "down-the-line": {
+        "median": 0.9,
+        "p10": 0.7,
+        "p90": 1.203,
+        "n": 310
+      },
+      "face-on": {
+        "median": 0.967,
+        "p10": 0.733,
+        "p90": 1.333,
+        "n": 246
+      }
+    },
+    "downswing_time": {
+      "down-the-line": {
+        "median": 0.267,
+        "p10": 0.2,
+        "p90": 0.3,
+        "n": 310
+      },
+      "face-on": {
+        "median": 0.267,
+        "p10": 0.217,
+        "p90": 0.3,
+        "n": 246
+      }
+    },
+    "tempo_ratio": {
+      "down-the-line": {
+        "median": 3.437,
+        "p10": 2.778,
+        "p90": 4.714,
+        "n": 310
+      },
+      "face-on": {
+        "median": 3.75,
+        "p10": 2.778,
+        "p90": 5.134,
+        "n": 246
+      }
+    },
+    "shoulder_turn_top": {
+      "down-the-line": {
+        "median": 85.451,
+        "p10": 30.059,
+        "p90": 107.187,
+        "n": 585
+      },
+      "face-on": {
+        "median": 35.632,
+        "p10": 10.865,
+        "p90": 67.044,
+        "n": 461
+      }
+    },
+    "hip_turn_top": {
+      "down-the-line": {
+        "median": 39.776,
+        "p10": 19.36,
+        "p90": 55.047,
+        "n": 585
+      },
+      "face-on": {
+        "median": 16.447,
+        "p10": 5.001,
+        "p90": 32.591,
+        "n": 461
+      }
+    },
+    "x_factor_top": {
+      "down-the-line": {
+        "median": 42.248,
+        "p10": 8.732,
+        "p90": 57.401,
+        "n": 585
+      },
+      "face-on": {
+        "median": 18.639,
+        "p10": 1.6,
+        "p90": 34.171,
+        "n": 461
+      }
+    },
+    "lead_arm_bend_top": {
+      "down-the-line": {
+        "median": 27.022,
+        "p10": 15.775,
+        "p90": 43.166,
+        "n": 585
+      },
+      "face-on": {
+        "median": 56.602,
+        "p10": 33.253,
+        "p90": 78.426,
+        "n": 459
+      }
+    },
+    "head_lift_top": {
+      "down-the-line": {
+        "median": -2.355,
+        "p10": -15.969,
+        "p90": 9.752,
+        "n": 585
+      },
+      "face-on": {
+        "median": 6.221,
+        "p10": -14.624,
+        "p90": 29.8,
+        "n": 461
+      }
+    },
+    "head_lift_impact": {
+      "down-the-line": {
+        "median": -12.556,
+        "p10": -27.128,
+        "p90": 1.735,
+        "n": 585
+      },
+      "face-on": {
+        "median": -13.344,
+        "p10": -34.382,
+        "p90": 8.011,
+        "n": 461
+      }
+    },
+    "forward_bend_change": {
+      "down-the-line": {
+        "median": -6.234,
+        "p10": -13.215,
+        "p90": 1.174,
+        "n": 585
+      }
+    },
+    "hand_height_top": {
+      "down-the-line": {
+        "median": 0.676,
+        "p10": 0.417,
+        "p90": 0.87,
+        "n": 585
+      },
+      "face-on": {
+        "median": 0.553,
+        "p10": 0.127,
+        "p90": 0.864,
+        "n": 461
+      }
+    },
+    "knee_flex_address": {
+      "down-the-line": {
+        "median": 21.628,
+        "p10": 13.432,
+        "p90": 31.868,
+        "n": 585
+      }
+    },
+    "head_sway_top": {
+      "face-on": {
+        "median": -19.715,
+        "p10": -42.012,
+        "p90": 0.754,
+        "n": 459
+      }
+    },
+    "head_sway_impact": {
+      "face-on": {
+        "median": -7.238,
+        "p10": -35.971,
+        "p90": 18.218,
+        "n": 459
+      }
+    },
+    "stance_width": {
+      "face-on": {
+        "median": 1.474,
+        "p10": 1.217,
+        "p90": 1.806,
+        "n": 461
+      }
+    },
+    "hip_sway_top": {
+      "face-on": {
+        "median": -6.975,
+        "p10": -19.704,
+        "p90": 6.558,
+        "n": 459
+      }
+    },
+    "hip_sway_impact": {
+      "face-on": {
+        "median": 31.477,
+        "p10": 12.688,
+        "p90": 48.68,
+        "n": 459
+      }
+    }
+  }
+}

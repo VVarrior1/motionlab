@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored MediaPipe runtime, Python environment and data, local screenshots.
+    "public/**",
+    "ml/**",
+    "shots/**",
   ]),
 ]);
 

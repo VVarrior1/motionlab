@@ -1,0 +1,111 @@
+{
+  "dataset": {
+    "name": "GolfDB",
+    "clips": 1400,
+    "licence": "CC BY-NC 4.0",
+    "url": "https://github.com/wmcnally/golfdb"
+  },
+  "protocol": "GolfDB's own protocol. For each of the 8 events the predicted frame is the one with the highest score; it is correct if it lands within max(round((impact - address) / 30), 1) frames of the hand label, which is one frame for a real-time 30 fps clip. PCE is the share of correct events. Four folds: train on three of the dataset's splits, test on the fourth, and average. The last training epoch is scored, so the test split never picks a checkpoint.",
+  "models": [
+    {
+      "name": "Event model (this repo)",
+      "pce": 81,
+      "params": 108552,
+      "input": "Pose landmarks only",
+      "note": "Mean of 4 held-out splits (81.9, 81.4, 79.7, 81.2). The TypeScript path that ships in the app reproduces the same numbers.",
+      "sourceUrl": null
+    },
+    {
+      "name": "SwingNet-160 (published)",
+      "pce": 76.1,
+      "params": 5380000,
+      "input": "RGB frames, 160x160",
+      "note": "From Table 2 of the GolfDB paper. Not re-run here. It reads pixels, so it can see the club.",
+      "sourceUrl": "https://arxiv.org/abs/1903.06528"
+    },
+    {
+      "name": "Rule-based fallback (this repo)",
+      "pce": 53.6,
+      "params": 0,
+      "input": "Pose landmarks only",
+      "note": "Hand-written kinematic rules, mean of the 4 splits (55.4, 51.1, 53.6, 54.2). Its three constants were fitted on splits 2 to 4.",
+      "sourceUrl": null
+    }
+  ],
+  "perEvent": [
+    {
+      "event": "address",
+      "pce": 41.4,
+      "maeFrames": 7.7
+    },
+    {
+      "event": "toe-up",
+      "pce": 83.4,
+      "maeFrames": 3.52
+    },
+    {
+      "event": "mid-backswing",
+      "pce": 92,
+      "maeFrames": 2.68
+    },
+    {
+      "event": "top",
+      "pce": 93.6,
+      "maeFrames": 2.21
+    },
+    {
+      "event": "mid-downswing",
+      "pce": 97.6,
+      "maeFrames": 1.38
+    },
+    {
+      "event": "impact",
+      "pce": 97.9,
+      "maeFrames": 1.31
+    },
+    {
+      "event": "mid-follow-through",
+      "pce": 96.6,
+      "maeFrames": 1.85
+    },
+    {
+      "event": "finish",
+      "pce": 45.6,
+      "maeFrames": 5.84
+    }
+  ],
+  "byView": [
+    {
+      "view": "face-on (461 clips)",
+      "pce": 80.6
+    },
+    {
+      "view": "down-the-line (585 clips)",
+      "pce": 82.6
+    },
+    {
+      "view": "other (354 clips)",
+      "pce": 79
+    }
+  ],
+  "bySpeed": [
+    {
+      "label": "Real-time (758)",
+      "pce": 81.6
+    },
+    {
+      "label": "Slow motion (642)",
+      "pce": 80.4
+    }
+  ],
+  "pose": {
+    "model": "MediaPipe Pose Landmarker (full)",
+    "backend": "CPU (Python) for the dataset run"
+  },
+  "notes": [
+    "The comparison with SwingNet is not like for like. SwingNet learns from pixels end to end; this model sits on top of a pretrained pose network and never sees the club or the ball.",
+    "Address and finish are the weak events for both models: they are loosely defined (the last still frame, the first settled frame) and here they must be read from the body alone.",
+    "Training length and learning rate were chosen from three short runs scored on split 1, so split 1 is not perfectly untouched. The other three splits are.",
+    "Accuracy is measured on GolfDB's broadcast and range footage. Phone video cut by the app's swing finder is covered by augmentation only; it has not been measured."
+  ]
+}

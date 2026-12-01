@@ -1,0 +1,213 @@
+{
+ "task": "Locate the 8 GolfDB swing events in a pose sequence of one swing",
+ "dataset": "GolfDB (McNally et al., CVPRW 2019, arXiv 1903.06528, CC BY-NC 4.0): 1400 clips, 160x160; MediaPipe Pose Landmarker (full) run on every frame",
+ "protocol": "GolfDB/SwingNet: per event, predicted frame = argmax over the clip of that event's score; correct if |pred - label| <= max(round((impact - address) / 30), 1); PCE = mean over clips and the 8 events. 4-fold: train on 3 splits, test on the held-out split; the final epoch is evaluated (no checkpoint picked on test data).",
+ "model": {
+  "architecture": "per-frame pose features (125) -> 1x1 conv -> 8 residual dilated conv blocks (k=3, dilation 1..128, 64 channels, BatchNorm folded at export) -> 1x1 conv; per-event softmax over time",
+  "parameters": 108552,
+  "weights_file_bytes": 286882,
+  "weights_dtype": "float16",
+  "receptive_field_frames": 511
+ },
+ "official_argmax": {
+  "per_split_pce": {
+   "1": 0.8189285714285715,
+   "2": 0.8135714285714286,
+   "3": 0.7971428571428572,
+   "4": 0.8117857142857143
+  },
+  "mean_of_splits_pce": 0.810357142857143,
+  "per_event_pce": {
+   "address": 0.4142857142857143,
+   "toe-up": 0.8342857142857143,
+   "mid-backswing": 0.92,
+   "top": 0.9364285714285714,
+   "mid-downswing": 0.9764285714285714,
+   "impact": 0.9785714285714285,
+   "mid-follow-through": 0.9664285714285714,
+   "finish": 0.4564285714285714
+  },
+  "per_event_mae_frames": {
+   "address": 7.695714285714286,
+   "toe-up": 3.5171428571428573,
+   "mid-backswing": 2.677857142857143,
+   "top": 2.21,
+   "mid-downswing": 1.3757142857142857,
+   "impact": 1.3142857142857143,
+   "mid-follow-through": 1.8535714285714286,
+   "finish": 5.8428571428571425
+  },
+  "groups": {
+   "down-the-line": {
+    "clips": 585,
+    "pce": 0.8258547008547008
+   },
+   "face-on": {
+    "clips": 461,
+    "pce": 0.8061279826464208
+   },
+   "other": {
+    "clips": 354,
+    "pce": 0.7902542372881356
+   },
+   "real-time": {
+    "clips": 758,
+    "pce": 0.8156332453825857
+   },
+   "slow-motion": {
+    "clips": 642,
+    "pce": 0.8041277258566978
+   }
+  }
+ },
+ "ordered_decoding": {
+  "note": "dynamic programming: the 8 events must occur in order, >= 1 frame apart. Shipped as the app default (predictEvents) because the SwingEvents contract requires ordered frames; the headline benchmark number is official_argmax.",
+  "per_split_pce": {
+   "1": 0.8185714285714286,
+   "2": 0.8132142857142857,
+   "3": 0.7967857142857143,
+   "4": 0.8117857142857143
+  },
+  "mean_of_splits_pce": 0.8100892857142858,
+  "per_event_pce": {
+   "address": 0.4142857142857143,
+   "toe-up": 0.8335714285714285,
+   "mid-backswing": 0.92,
+   "top": 0.9364285714285714,
+   "mid-downswing": 0.9757142857142858,
+   "impact": 0.9785714285714285,
+   "mid-follow-through": 0.9657142857142857,
+   "finish": 0.4564285714285714
+  },
+  "per_event_mae_frames": {
+   "address": 7.439285714285714,
+   "toe-up": 3.3971428571428572,
+   "mid-backswing": 2.7785714285714285,
+   "top": 2.512142857142857,
+   "mid-downswing": 1.6835714285714285,
+   "impact": 1.6521428571428571,
+   "mid-follow-through": 1.93,
+   "finish": 5.797142857142857
+  },
+  "groups": {
+   "down-the-line": {
+    "clips": 585,
+    "pce": 0.8258547008547008
+   },
+   "face-on": {
+    "clips": 461,
+    "pce": 0.8058568329718004
+   },
+   "other": {
+    "clips": 354,
+    "pce": 0.78954802259887
+   },
+   "real-time": {
+    "clips": 758,
+    "pce": 0.8153034300791556
+   },
+   "slow-motion": {
+    "clips": 642,
+    "pce": 0.8039330218068536
+   }
+  }
+ },
+ "typescript_path": {
+  "note": "scripts/eval-golfdb.ts: TS features + TS forward pass with each fold's float16 weights",
+  "per_split_pce": {
+   "1": {
+    "official_argmax": 0.8189285714285715,
+    "ordered": 0.8185714285714286
+   },
+   "2": {
+    "official_argmax": 0.8135714285714286,
+    "ordered": 0.8132142857142857
+   },
+   "3": {
+    "official_argmax": 0.7971428571428572,
+    "ordered": 0.7967857142857143
+   },
+   "4": {
+    "official_argmax": 0.8117857142857143,
+    "ordered": 0.8117857142857143
+   }
+  },
+  "mean_official_argmax": 0.810357142857143,
+  "mean_ordered": 0.8100892857142858
+ },
+ "python_float16_weights": {
+  "per_split": {
+   "1": {
+    "dtype": "float16",
+    "pce_argmax": 0.8189285714285715,
+    "pce_ordered": 0.8185714285714286
+   },
+   "2": {
+    "dtype": "float16",
+    "pce_argmax": 0.8135714285714286,
+    "pce_ordered": 0.8132142857142857
+   },
+   "3": {
+    "dtype": "float16",
+    "pce_argmax": 0.7971428571428572,
+    "pce_ordered": 0.7967857142857143
+   },
+   "4": {
+    "dtype": "float16",
+    "pce_argmax": 0.8117857142857143,
+    "pce_ordered": 0.8117857142857143
+   }
+  },
+  "mean_official_argmax": 0.810357142857143,
+  "mean_ordered": 0.8100892857142858
+ },
+ "inference": {
+  "what": "predictEvents (features + network + ordered decoding) on 300-frame GolfDB clips",
+  "frames": 300,
+  "runs": 50,
+  "medianMs": 17.473124999999982,
+  "p90Ms": 18.090708000000006,
+  "node": "v24.22.1",
+  "cpu": "Apple M2 Pro"
+ },
+ "baselines": {
+  "swingnet": {
+   "name": "SwingNet-160 (McNally et al., CVPRW 2019)",
+   "input": "RGB frames, 160x160, sequence length 64; MobileNetV2 + bidirectional LSTM (1 layer, 256 hidden)",
+   "parameters": 5380000.0,
+   "flops_per_frame_sequence_64": 10920000000.0,
+   "pce_mean_of_4_splits": 0.761,
+   "per_event_pce": {
+    "address": 0.317,
+    "toe-up": 0.842,
+    "mid-backswing": 0.887,
+    "top": 0.839,
+    "mid-downswing": 0.981,
+    "impact": 0.984,
+    "mid-follow-through": 0.976,
+    "finish": 0.265
+   },
+   "pce_slow_motion": 0.725,
+   "pce_real_time": 0.792,
+   "released_weights_split1_pce": 0.715,
+   "sources": [
+    "https://arxiv.org/abs/1903.06528 (Table 2: event-wise PCE averaged over the 4 splits; 5.38e6 parameters, 10.92e9 FLOPs)",
+    "https://github.com/wmcnally/golfdb (README: released weights trained on split 1 without augmentation give PCE 0.715; the paper's 76.1% used data augmentation)"
+   ]
+  }
+ },
+ "commands": [
+  "ml/.venv/bin/python ml/extract_poses.py 5 && ml/.venv/bin/python ml/export_tracks.py",
+  "cd ml && .venv/bin/python train.py --fold K --device mps   # K = 1..4, then --fold all",
+  "cd ml && .venv/bin/python export.py --run runs/foldK",
+  "cd ml && .venv/bin/python export.py --run runs/all --out ../src/engine/swing/model/weights.json --fixtures",
+  "npx tsx scripts/eval-golfdb.ts --split K --weights ml/runs/foldK/weights.json --json > ml/runs/foldK/ts_eval.json",
+  "npx tsx scripts/eval-golfdb.ts --split 1 --bench --json > ml/runs/bench.json",
+  "cd ml && .venv/bin/python evaluate.py --results"
+ ],
+ "caveats": [
+  "SwingNet sees RGB frames (it can see the club); this model sees only MediaPipe body landmarks.",
+  "Training length (80 epochs) and learning rate (1e-3) were chosen from 3 short runs scored on split 1 while poses were still being extracted, so split 1 is not perfectly untouched.",
+  "GolfDB slow-motion clips have unknown native frame rates; tolerance scales with address-to-impact length."
+ ]
+}
